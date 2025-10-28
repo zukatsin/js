@@ -1,0 +1,101 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg);
+  transition: background 0.3s ease, color 0.3s ease;
+  color: var(--text);
+}
+
+/* Theme variables */
+:root {
+  --bg: #f5f5f5;
+  --text: #111;
+  --shadow: rgba(0, 0, 0, 0.15);
+}
+
+body.dark {
+  --bg: #121212;
+  --text: #fff;
+  --shadow: rgba(255, 255, 255, 0.1);
+}
+
+/* Skill Circle Container */
+.skill {
+  width: 160px;
+  height: 160px;
+  position: relative;
+}
+
+/* Outer ring (background circle) */
+.outer {
+  height: 160px;
+  width: 160px;
+  border-radius: 50%;
+  padding: 20px;
+  box-shadow: 
+    6px 6px 12px var(--shadow),
+    -6px -6px 12px var(--bg);
+  background: var(--bg);
+}
+
+/* Inner circle */
+.inner {
+  height: 120px;
+  width: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  box-shadow: 
+    inset 4px 4px 8px var(--shadow),
+    inset -4px -4px 8px var(--bg);
+}
+
+/* Percentage number */
+#number {
+  font-size: 1.8em;
+  font-weight: 600;
+}
+
+/* SVG Circle Progress */
+svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+circle {
+  fill: none;
+  stroke: url(#GradientColor);
+  stroke-width: 15;
+  stroke-dasharray: 472; /* 2πr ≈ 2 × 3.14 × 75 */
+  stroke-dashoffset: 472;
+  animation: load 2s linear forwards;
+}
+
+/* Animation */
+@keyframes load {
+  0% {
+    stroke-dashoffset: 472;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Optional: Smooth mode toggle transition */
+body {
+  transition: background 0.4s ease, color 0.4s ease;
+}

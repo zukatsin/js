@@ -1,0 +1,106 @@
+/* Reset and global styles */
+body {
+    font-family: Arial, sans-serif; /* Use a clean, readable font */
+    background-color: #3b437a; /* Light background for the page */
+    margin: 0;
+    padding: 0;
+    display: flex; /* Center the container on the page */
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full viewport height */
+}
+
+.container {
+    background-color: #ffffff; /* White background for the container */
+    padding: 20px; /* Add some padding inside the container */
+    border-radius: 10px; /* Rounded corners for a modern look */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    text-align: center; /* Center align text inside the container */
+    max-width: 400px; /* Limit the width for better readability on larger screens */
+    width: 90%; /* Make it responsive on smaller screens */
+}
+
+p {
+    font-size: 1.2em; /* Slightly larger font for the paragraph */
+    color: #333; /* Dark gray color for better readability */
+    margin-bottom: 15px; /* Space below the paragraph */
+}
+
+#qrText {
+    width: 100%; /* Full width of the container */
+    padding: 10px; /* Padding inside the input */
+    font-size: 1em; /* Standard font size */
+    border: 1px solid #ccc; /* Light border */
+    border-radius: 5px; /* Rounded corners */
+    margin-bottom: 20px; /* Space below the input */
+    box-sizing: border-box; /* Ensure padding doesn't affect the width */
+    outline: none; /* Remove default focus outline */
+}
+
+#qrText:focus {
+    border-color: #007bff; /* Blue border on focus for better UX */
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Subtle shadow on focus */
+}
+
+#imgBox {
+    margin: 20px 0; /* Vertical margin for spacing */
+    text-align: center; /* Center the image */
+}
+
+#qrImage {
+    max-width: 100%; /* Make the image responsive */
+    height: auto; /* Maintain aspect ratio */
+    border: 1px solid #ddd; /* Light border around the image */
+    border-radius: 5px; /* Rounded corners */
+    display: block; /* Ensure it's treated as a block element */
+    margin: 0 auto; /* Center the image horizontally */
+}
+
+button {
+    padding: 10px 20px; /* Padding for the button */
+    font-size: 1em; /* Standard font size */
+    background-color: #007bff; /* Blue background color */
+    color: #ffffff; /* White text */
+    border: none; /* No border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s; /* Smooth transition for hover effect */
+    margin-top: 10px; /* Space above the button */
+}
+
+button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+.error{
+    animation: shake 0.1s linear 10;
+}
+@keyframes shake{
+    0%{
+        transform: translateX(0);
+    }
+    25%{
+        transform: translateX(-2px);
+    }
+    50%{
+        transform: translateX(0);
+    }
+    75%{
+        transform: translateX(2px);
+    }
+    100%{
+        transform: translateX(0);
+    }
+}
+
+/* Media query for smaller screens (e.g., mobile) */
+@media (max-width: 480px) {
+    .container {
+        width: 95%; /* Almost full width on very small screens */
+        padding: 15px; /* Reduce padding */
+    }
+    
+    p {
+        font-size: 1em; /* Slightly smaller font on mobile */
+    }
+}

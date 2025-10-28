@@ -1,0 +1,118 @@
+/* --- Global Styles & Body Setup --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Monospace font gives a "code" or "console" feel */
+    font-family: 'Courier New', monospace;
+}
+
+body {
+    background-color: #121212; /* Deep dark background */
+    color: #00ff00; /* Neon green text for high contrast */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- Container Styling --- */
+.container {
+    width: 90%;
+    max-width: 450px;
+    background: #1e1e1e; /* Slightly lighter dark background for the box */
+    padding: 35px;
+    border-radius: 0; /* Sharp, angular corners */
+    border: 2px solid #00ff00; /* Neon green border */
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.4); /* Subtle neon glow */
+}
+
+/* --- Heading Styling --- */
+.container h1 {
+    font-size: 24px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.container h1 span {
+    color: #ff00ff; /* Magenta highlight for contrast */
+}
+
+/* --- Display Area (Input) --- */
+.display {
+    width: 100%;
+    background: #0a0a0a; /* Pure black for the input field */
+    border: 1px solid #00ff00;
+    display: flex;
+    align-items: center;
+    border-radius: 0;
+    margin-bottom: 25px;
+    padding: 10px 15px;
+}
+
+.display input {
+    border: none;
+    outline: none;
+    font-size: 20px;
+    flex: 1;
+    background: transparent;
+    color: #00ff00; /* Input text is also neon green */
+    caret-color: #ff00ff; /* Magenta cursor */
+}
+
+/* Style for the placeholder text */
+.display input::placeholder {
+    color: #009900; /* Slightly faded green placeholder */
+}
+
+.display img {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    margin-left: 15px;
+    filter: invert(1) brightness(2) hue-rotate(120deg); /* Makes the copy icon neon green */
+    opacity: 0.8;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.display img:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* --- Button Styling --- */
+button {
+    width: 100%;
+    background: #00ff00; /* Solid neon green button */
+    color: #121212; /* Black text on the button */
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 15px 0;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.6); /* Stronger glow on button */
+    transition: background-color 0.1s, box-shadow 0.1s;
+}
+
+button img {
+    width: 20px;
+    height: 20px;
+    /* Filter to make the generate icon visible on the green background */
+    filter: brightness(0);
+}
+
+button:hover {
+    background: #33ff33; /* Slightly brighter green on hover */
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.8);
+}
+
+button:active {
+    transform: scale(0.99);
+}

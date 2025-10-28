@@ -1,0 +1,62 @@
+/* ===== Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f5f6fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+/* ===== Input Box Container ===== */
+.input-box {
+  position: relative;
+  width: 300px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px 45px 12px 15px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 16px;
+  color: #333;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s;
+}
+
+.input-box input:focus {
+  box-shadow: 0 0 0 3px rgba(0,123,255,0.2);
+}
+
+/* ===== Eye Icon ===== */
+.input-box img {
+  width: 25px;
+  height: 25px;
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.input-box img:hover {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Optional subtle animation when toggling */
+input[type="text"],
+input[type="password"] {
+  transition: all 0.2s ease;
+}

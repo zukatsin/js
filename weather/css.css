@@ -1,0 +1,164 @@
+/* css.css - Weather card styles */
+
+/* --- Base --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: "Inter", "Segoe UI", Roboto, system-ui, sans-serif; background: linear-gradient(180deg,#e6f0ff,#f7fbff); color: #0b2545; }
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+/* --- Card --- */
+.card{
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(180deg, rgba(141, 102, 227, 0.85), rgba(10, 163, 228, 0.8));
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(13,30,56,0.12);
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(11,37,69,0.06);
+}
+
+/* --- Search --- */
+.search{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.search input[type="text"]{
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(11,37,69,0.08);
+  background: rgba(11,37,69,0.02);
+  font-size: 0.95rem;
+  color: #05203b;
+  outline: none;
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.search input[type="text"]::placeholder{ color: #7a94ad; }
+
+/* fix the common typo "spellcheck" value—this CSS won't fix HTML, but input will look good */
+.search input[type="text"]:focus{
+  box-shadow: 0 6px 18px rgba(11,37,69,0.06);
+  border-color: rgba(11,37,69,0.14);
+}
+
+.search button{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(180deg,#2b8efb,#0b6be6);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(11,107,230,0.18);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.search button img{
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.search button:hover{ transform: translateY(-2px); }
+
+/* --- Weather main --- */
+.weather{
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+/* weather icon */
+.weather .weather-icon{
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  display: block;
+  margin-left: 6px;
+}
+
+/* temperature and city */
+.temp{
+  font-size: 40px;
+  font-weight: 700;
+  color: #05203b;
+  margin: 0;
+  line-height: 1;
+}
+
+.city{
+  font-size: 1.05rem;
+  color: #3b5c79;
+  margin: 6px 0 0 0;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* details (humidity, wind) */
+.detail{
+  margin-top: 14px;
+  display:flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.col{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+
+.col img{
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  opacity: 0.95;
+}
+
+.col p{
+  margin: 0;
+  line-height: 1.05;
+}
+
+.col .humidity{
+  font-weight: 700;
+  color: #05203b;
+  font-size: 0.95rem;
+}
+
+.col p:nth-child(2),
+.col p + p {
+  font-size: 0.82rem;
+  color: #6f8aa3;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* --- Responsive adjustments --- */
+@media (max-width: 460px){
+  .card { padding: 16px; max-width: 360px; }
+  .weather{ grid-template-columns: 84px 1fr; gap: 10px; }
+  .weather .weather-icon{ width: 72px; height: 72px; }
+  .temp{ font-size: 34px; }
+  .detail{ flex-direction: column; gap: 8px; align-items: flex-start; }
+}
+
+/* --- Accessibility: reduce motion --- */
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; animation: none !important; }
+}
